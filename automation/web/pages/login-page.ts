@@ -1,3 +1,4 @@
+
 import { Locator, Page } from '@playwright/test';
 
 export class LoginPage {
@@ -6,13 +7,16 @@ export class LoginPage {
   readonly loginButton: Locator;
 
   constructor(private readonly page: Page) {
-    this.emailInput = this.page.getByLabel('Email');
-
-    this.passwordInput = this.page.getByRole('textbox', {
-      name: 'Text field for the login password',
+    this.emailInput = this.page.getByRole('textbox', {
+      name: 'Text field for the login email',
     });
 
-    this.loginButton = this.page.getByText('Log in', { exact: true });
+    this.passwordInput = this.page.locator('input[type="password"]');
+
+    this.loginButton = this.page.getByRole('button', {
+    name: 'Login',
+    exact: true,
+   });
   }
 
   async login(email: string, password: string) {

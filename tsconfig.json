@@ -11,5 +11,11 @@
     "forceConsistentCasingInFileNames": true
   },
   "include": ["**/*.ts"],
-  "exclude": ["node_modules", "reports", "playwright-report", "test-results"]
+  "exclude": [
+  "node_modules",
+  "dashboard",
+  "reports",
+  "playwright-report",
+  "test-results"
+]
 }

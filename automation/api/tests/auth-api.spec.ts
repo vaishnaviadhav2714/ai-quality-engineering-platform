@@ -11,7 +11,9 @@ test('Login API rejects invalid credentials', async ({ authApiClient }) => {
   expect(response.status()).toBe(401);
 });
 
-test('Login API returns authentication token for valid credentials', async ({ authApiClient }) => {
+test('Login API returns authentication token for valid credentials', async ({
+  authApiClient,
+}) => {
   const response = await authApiClient.login(
     process.env.TEST_USER_EMAIL ?? '',
     process.env.TEST_USER_PASSWORD ?? '',

@@ -6,6 +6,10 @@ export interface FailureContext {
   expected?: string;
   actual?: string;
   errorDetails?: string;
+  sourceSnippet?: string;
+  testContext?: string;
+  pageObjectContext?: string;
+  testDataContext?: string;
 }
 
 export interface FailureInvestigation {

@@ -1,3 +1,4 @@
+
 import { Locator, Page } from '@playwright/test';
 
 export class SearchBar {
@@ -5,9 +6,10 @@ export class SearchBar {
   readonly searchInput: Locator;
 
   constructor(private readonly page: Page) {
-    this.searchButton = this.page.getByRole('button', {
-      name: 'Open search',
-    });
+    this.searchButton = this.page
+      .locator('button mat-icon')
+      .filter({ hasText: 'search' })
+      .locator('..');
 
     this.searchInput = this.page.getByRole('textbox');
   }
@@ -18,5 +20,6 @@ export class SearchBar {
 
   async searchFor(searchTerm: string) {
     await this.searchInput.fill(searchTerm);
+    await this.searchInput.press('Enter');
   }
 }

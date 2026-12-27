@@ -1,8 +1,8 @@
 {
-  "name": "ai-quality-engineering-platform",
+  "name": "testpilot-ai",
   "version": "1.0.0",
   "private": true,
-  "description": "AI-powered Quality Engineering platform for automated testing, quality analysis, risk assessment, and release readiness.",
+  "description": "AI-powered regression test failure investigation and recurring failure intelligence.",
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",
@@ -37,3 +37,4 @@
   "license": "ISC",
   "type": "commonjs"
 }
+

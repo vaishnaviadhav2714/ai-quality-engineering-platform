@@ -44,3 +44,20 @@ reports/
 
 # Next.js generated files
 dashboard/.next/
+
+# Additional generated files
+dashboard/out/
+dashboard/build/
+*.tsbuildinfo
+
+# Local environment files
+.env.*
+!.env.example
+
+# Test and temporary output
+*.tmp
+*.bak
+
+# Local environment and editor files
+.env
+.DS_Store

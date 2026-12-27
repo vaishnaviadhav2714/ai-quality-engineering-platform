@@ -1,315 +1,187 @@
-# AI-Powered Quality Engineering Platform
+# TestPilot AI
 
-## What is this?
+### AI-Powered Regression Test Failure Investigation
 
-This project is an **AI-assisted Quality Engineering platform** that brings together test automation, API testing, security, performance, accessibility, and AI into one quality workflow.
+**TestPilot AI** helps QA engineers understand why automated regression tests fail by combining Playwright test execution, evidence collection, AI-powered failure investigation, and historical failure intelligence.
 
-The idea is simple:
+Instead of manually investigating every failed test, TestPilot AI collects relevant execution evidence and uses AI to identify likely causes, classify failures, and recommend actionable next steps.
 
-> **Instead of only running tests, the platform collects quality signals from different testing tools, analyzes the results, and uses AI to help the QA/SDET team understand what went wrong, what is risky, and what should be investigated next.**
-
-I built this project to demonstrate how a modern **SDET / Quality Engineer** can use AI to improve the software testing lifecycle without replacing traditional automation and engineering practices.
+Built with **Playwright, TypeScript, Gemini AI, and Next.js**.
 
 ---
 
-## Why I Built This
+## The Problem
 
-Modern QA is no longer only about writing UI test scripts.
+Automated regression suites can produce failures that take considerable time for QA engineers to investigate.
 
-A Quality Engineer may need to work with:
+A failed test does not always mean an application defect. It could be caused by:
 
-- UI and API automation
-- CI/CD pipelines
-- Security testing
-- Performance testing
-- Accessibility
-- Failure investigation
-- Test reliability
-- Quality metrics
-- AI-assisted testing
+- Incorrect test expectations.
+- Application behavior changes.
+- Test data inconsistencies.
+- Environment-related problems.
+- Network or execution issues.
 
-This project brings these areas together into a single workflow and demonstrates how they can work together in a realistic engineering environment.
-
----
+TestPilot AI addresses this problem by turning raw Playwright failures into structured, evidence-backed investigations.
 
 ## How It Works
 
-The platform follows a simplified software quality lifecycle:
-
 ```text
-Requirement
-    ↓
-AI Requirement Analysis
-    ↓
-AI Test Planning
-    ↓
-Human Review
-    ↓
-Test Automation
-    ↓
-CI/CD
-    ↓
-Test Results
-    ↓
-Quality Engine
-    ↓
-Security + Performance + Accessibility
-    ↓
-AI Quality Analysis
-    ↓
-Quality Dashboard
-    ↓
-Release Decision Support
+Playwright Test Execution
+          |
+          v
+Test Result Collection
+          |
+          v
+Failure Context Extraction
+          |
+          v
+Gemini AI Investigation
+          |
+          v
+Failure Classification
+          |
+          v
+Likely Cause + Confidence
+          |
+          v
+Recommended Next Action
+          |
+          v
+Historical Failure Intelligence
+          |
+          v
+Next.js Dashboard
 ```
 
-The important part is that **AI is not treated as the source of truth**.
+## Key Features
 
-Testing tools produce the actual evidence. The Quality Engine organizes that evidence, and AI helps interpret it.
+### 1. Automated Regression Testing
+- Web UI automation using Playwright.
+- TypeScript-based test architecture.
+- Page Object Model.
+- Reusable fixtures and test data.
+- Functional and regression scenarios.
 
----
+### 2. Automated Failure Context Collection
+When a test fails, TestPilot AI collects relevant evidence, including:
 
-## What the Platform Can Do
+- Test name and failure message.
+- Error details and stack traces.
+- Test execution context.
+- Relevant page object context.
+- Test data context.
+- Available Playwright execution artifacts.
 
-### Test Automation
+### 3. AI-Powered Failure Investigation
 
-- Web automation using Playwright and TypeScript
-- API automation
-- Authentication testing
-- Product, search, cart, and checkout scenarios
-- Cross-browser testing
-- Functional and regression testing
+Gemini AI analyzes the collected evidence and generates a structured investigation containing:
 
-### Quality Engineering
+- Failure category.
+- Likely cause.
+- Confidence level.
+- Supporting evidence.
+- Recommended next action.
 
-- Test result aggregation
-- Quality scoring
-- Quality gates
-- Reliability analysis
-- Failure analysis
-- Risk analysis
-- Quality intelligence
+The AI is instructed to distinguish evidence from hypotheses and avoid inventing information.
 
-### AI-Assisted Testing
+### 4. Historical Failure Intelligence
 
-AI is used to assist with:
+TestPilot AI maintains regression history to identify repeated failures across different test runs.
 
-- Requirement analysis
-- Test planning
-- Test generation
-- Failure investigation
-- Quality analysis
-- Recommended next actions
+It provides:
 
-The project uses a local **Qwen3 model through Ollama**.
+- Recurring failure detection.
+- Failure occurrence counts.
+- First and last observed timestamps.
+- Affected regression run IDs.
+- Historical AI investigations.
 
-### Security
+### 5. Regression Dashboard
 
-- OWASP ZAP
-- Semgrep
+The Next.js dashboard presents:
 
-Security findings are included in the overall quality assessment instead of being treated as a completely separate activity.
+- Total tests.
+- Passed and failed tests.
+- Skipped tests.
+- Pass rate.
+- Regression execution time.
+- Recurring failure patterns.
+- Historical AI failure investigations.
 
-### Performance
+## Dashboard Preview
 
-- k6 performance testing
-- API response and failure monitoring
-- Basic load validation
+The dashboard demonstrates both healthy regression runs and historical failure investigations.
 
-### Accessibility
+It helps QA engineers understand the current execution status while retaining insights from previous failures.
 
-- axe-core accessibility testing
-- Accessibility findings included in quality analysis
+## Example AI Investigation
 
-### Workflow Automation
+**Scenario:** A product search test searches for `apple` but expects `TestPilot Fake Product` to appear.
 
-- n8n orchestration
-- MCP-based tool integration
-- GitHub Actions CI/CD
+**AI diagnosis:**
 
----
+| Field | Result |
+|---|---|
+| Category | Test |
+| Confidence | High |
+| Likely cause | Search input and expected product assertion do not match |
+| Recommended action | Verify the expected product against the intended search behavior |
 
-## AI + Quality Engineering
-
-One of the main ideas behind this project is the separation between **evidence and AI reasoning**.
-
-```text
-Playwright / API / ZAP / Semgrep / k6 / axe
-                    ↓
-             Quality Engine
-                    ↓
-                MCP Tools
-                    ↓
-             n8n Workflow
-                    ↓
-             AI Analysis
-                    ↓
-       Quality Insights & Actions
-```
-
-For example, if a security scan reports warning-level findings and an accessibility scan detects a critical violation, the platform can provide those results to the AI.
-
-The AI can then summarize the situation and recommend what the team should investigate.
-
-This makes AI a **decision-support tool for the QA team**, rather than allowing AI to invent test results or make unsupported release decisions.
-
----
-
-## MCP Integration
-
-The project includes an MCP HTTP server that exposes Quality Engineering capabilities as controlled tools.
-
-The current tools include:
-
-- `get_quality_snapshot`
-- `get_quality_risks`
-- `get_quality_intelligence`
-- `get_quality_area`
-- `analyze_quality`
-
-This allows tools such as n8n to retrieve structured quality information without directly depending on the internal implementation of the Quality Engine.
-
----
-
-## n8n Workflow
-
-The n8n workflow demonstrates how the different components can be connected into an automated quality workflow.
-
-```text
-Webhook
-   ↓
-Get Quality Snapshot
-   ↓
-Get Quality Risks
-   ↓
-Get Quality Intelligence
-   ↓
-Prepare Quality Context
-   ↓
-AI Analysis
-   ↓
-Quality Recommendation
-```
-
-This demonstrates the practical use of **AI + MCP + workflow orchestration** in a QA/SDET workflow.
-
----
-
-## Example Quality Result
-
-The project has been tested against **OWASP Juice Shop**.
-
-One representative quality snapshot contained:
-
-| Quality Area  | Result  |
-| ------------- | ------- |
-| Automation    | Passed  |
-| Security      | Warning |
-| Performance   | Passed  |
-| Accessibility | Failed  |
-
-The test environment identified:
-
-- 8 warning-level OWASP ZAP findings
-- 1 critical accessibility violation from axe-core
-- 0% performance request failures in the tested k6 scenario
-
-The AI then converted these results into a short summary, identified the key risk, and suggested remediation actions.
-
-These are **demonstration results from the test environment**, not universal production release thresholds.
-
----
+**Why this matters:** Instead of simply reporting a failed assertion, TestPilot AI explains the likely reason using the actual test context and failure evidence.
 
 ## Technology Stack
 
-| Area             | Technology                         |
-| ---------------- | ---------------------------------- |
-| Language         | TypeScript                         |
-| Runtime          | Node.js 20                         |
-| UI Automation    | Playwright                         |
-| API Testing      | Playwright API                     |
-| AI Model         | Qwen3                              |
-| Local AI Runtime | Ollama                             |
-| AI Framework     | LangChain                          |
-| AI Evaluation    | Promptfoo                          |
-| Workflow         | n8n                                |
-| Tool Integration | MCP                                |
-| Quality Engine   | TypeScript / Node.js               |
-| Dashboard        | Next.js                            |
-| Database         | PostgreSQL                         |
-| Performance      | k6                                 |
-| Security         | OWASP ZAP, Semgrep                 |
-| Accessibility    | axe-core                           |
-| CI/CD            | GitHub Actions                     |
-| Containers       | Docker                             |
-| Reporting        | Playwright HTML, JSON, Allure      |
-| Visual Testing   | Playwright Visual, Applitools Eyes |
+| Area | Technology |
+|---|---|
+| Language | TypeScript |
+| Runtime | Node.js |
+| UI Automation | Playwright |
+| Test Architecture | Page Object Model |
+| AI Provider | Google Gemini API |
+| AI Integration | Custom TypeScript provider |
+| Dashboard | Next.js |
+| Styling | Tailwind CSS |
+| Test Application | OWASP Juice Shop |
+| Containers | Docker |
+| Code Quality | ESLint |
+| Type Checking | TypeScript |
 
----
-
-## Application Under Test
-
-The platform uses **OWASP Juice Shop** as the demonstration application.
-
-Rather than creating hundreds of repetitive tests, the project focuses on a smaller set of meaningful scenarios covering important user and API flows.
-
-Examples include:
-
-- Login and authentication
-- Product search
-- Product details
-- Cart
-- Checkout
-- API flows
-- Accessibility
-- Security
-- Performance
-
----
-
-## AI Guardrails
-
-AI is intentionally controlled within the platform.
-
-The system follows these principles:
-
-- AI works from available test evidence.
-- AI must not invent test results or measurements.
-- AI should clearly state when evidence is insufficient.
-- AI cannot remove test assertions.
-- AI cannot change expected application behavior.
-- AI cannot hide or skip failures.
-- AI does not independently approve a release.
-- Deterministic testing tools remain the source of quality evidence.
-- Human review remains part of important quality decisions.
-
----
-
-## Project Structure
+## Project Architecture
 
 ```text
-ai-quality-engineering-platform/
-│
+TestPilot AI/
+|
 ├── ai-engine/
+|   ├── agents/
+|   |   └── investigator/
+|   ├── prompts/
+|   └── providers/
+|
 ├── automation/
-│   ├── api/
-│   ├── performance/
-│   └── web/
-│
+|   └── web/
+|       ├── components/
+|       ├── fixtures/
+|       ├── pages/
+|       ├── test-data/
+|       └── tests/
+|
 ├── dashboard/
-├── docs/
-├── mcp/
+|   └── src/
+|       └── app/
+|
 ├── quality-engine/
-├── .github/
-│   └── workflows/
-│
-├── ARCHITECTURE.md
+|   ├── aggregation/
+|   └── failure-analysis/
+|
+├── reports/
+├── scripts/
+├── shared/
+|
 ├── playwright.config.ts
 ├── package.json
-├── tsconfig.json
 └── README.md
 ```
-
----
 
 ## Running the Project
 
@@ -318,63 +190,87 @@ ai-quality-engineering-platform/
 - Node.js 20+
 - npm
 - Docker
-- Ollama
-- Git
+- Google Gemini API key
 
-### Install dependencies
+### 1. Clone the repository
+
+```bash
+git clone <YOUR_REPOSITORY_URL>
+cd testpilot-ai
+```
+
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### Start OWASP Juice Shop
+### 3. Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Keep your API key private. Never commit `.env` to GitHub.
+
+### 4. Start OWASP Juice Shop
 
 ```bash
 docker run -d --name juice-shop -p 3000:3000 bkimminich/juice-shop:latest
 ```
 
-### Start the Quality Engine
+### 5. Run regression tests
 
 ```bash
-npx.cmd tsx quality-engine/api/server.ts
+npm exec -- playwright test automation/web/tests --project=chromium
 ```
 
-### Start the MCP server
+### 6. Run AI failure investigation
 
 ```bash
-npx.cmd tsx mcp/http-server.ts
+npm exec -- tsx validate-failure-investigation.ts
 ```
 
-### Validate TypeScript
+### 7. Start the dashboard
 
 ```bash
-npx.cmd tsc --noEmit
+npm run dev --prefix ./dashboard -- --port 3001
 ```
 
-### Run Playwright tests
+Open:
 
-```bash
-npx.cmd playwright test
-```
+`http://localhost:3001`
 
----
+## Validation
+
+The project has been validated with:
+
+- Playwright regression execution.
+- Controlled failure scenarios.
+- AI-generated failure investigations.
+- Historical recurring failure analysis.
+- TypeScript type checking.
+- ESLint.
+- Production dashboard build.
+
+## AI Guardrails
+
+TestPilot AI follows evidence-based investigation principles:
+
+- AI uses the available test evidence.
+- AI does not invent test results.
+- Likely causes are treated as hypotheses.
+- Confidence levels communicate uncertainty.
+- Recommended actions are based on available evidence.
+- AI does not modify test assertions or hide failures.
+- Human engineers remain responsible for final decisions.
 
 ## What This Project Demonstrates
 
-This project demonstrates practical experience across the modern Quality Engineering lifecycle:
+TestPilot AI demonstrates how AI can support modern QA engineering beyond test script generation.
 
-**SDET → Test Automation → API Testing → CI/CD → Security → Performance → Accessibility → AI → MCP → Workflow Automation → Quality Intelligence**
+It combines automation engineering, failure analysis, AI integration, and regression intelligence into a practical workflow designed to reduce repetitive investigation effort.
 
-The main focus is not simply using AI to generate test scripts.
-
-The goal is to demonstrate how **AI can be safely integrated into the broader QA engineering lifecycle to help engineers analyze quality information and make better decisions.**
-
----
-
-## Project Status
-
-The core platform has been implemented and integrated across the major Quality Engineering areas.
-
-The project is designed as a **practical SDET / Quality Engineering demonstration project**, using OWASP Juice Shop as the application under test.
-
-It is not intended to represent a production deployment of OWASP Juice Shop itself.
+**Test smarter. Automate faster. Ship better.**

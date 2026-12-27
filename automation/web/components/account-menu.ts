@@ -25,9 +25,12 @@ export class AccountMenu {
     await this.accountButton.click();
   }
 
-  async goToLogin() {
-    await this.loginMenuItem.click();
-  }
+ async goToLogin() {
+  await this.loginMenuItem.waitFor({ state: 'visible' });
+  await this.loginMenuItem.evaluate((element: HTMLElement) => {
+    element.click();
+  });
+}
 
   async logout() {
     await this.logoutMenuItem.click();
