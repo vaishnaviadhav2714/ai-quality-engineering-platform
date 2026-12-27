@@ -2,11 +2,11 @@
 
 ### AI-Powered Regression Test Failure Investigation
 
-**TestPilot AI** helps QA engineers understand why automated regression tests fail by combining Playwright test execution, evidence collection, AI-powered failure investigation, and historical failure intelligence.
+**TestPilot AI** is an AI-assisted quality engineering project that helps QA engineers investigate automated regression failures using collected test evidence, structured AI analysis, and historical failure intelligence.
 
-Instead of manually investigating every failed test, TestPilot AI collects relevant execution evidence and uses AI to identify likely causes, classify failures, and recommend actionable next steps.
+It combines Playwright automation, TypeScript, Google Gemini, and a Next.js dashboard to turn raw test failures into structured investigations with likely causes, confidence levels, supporting evidence, and recommended next actions.
 
-Built with **Playwright, TypeScript, Gemini AI, and Next.js**.
+**Built with:** Playwright · TypeScript · Google Gemini · Next.js
 
 ---
 
@@ -14,7 +14,7 @@ Built with **Playwright, TypeScript, Gemini AI, and Next.js**.
 
 Automated regression suites can produce failures that take considerable time for QA engineers to investigate.
 
-A failed test does not always mean an application defect. It could be caused by:
+A failed test does not always indicate an application defect. It may result from:
 
 - Incorrect test expectations.
 - Application behavior changes.
@@ -22,48 +22,54 @@ A failed test does not always mean an application defect. It could be caused by:
 - Environment-related problems.
 - Network or execution issues.
 
-TestPilot AI addresses this problem by turning raw Playwright failures into structured, evidence-backed investigations.
+TestPilot AI addresses this challenge by collecting relevant execution evidence and using AI to assist with failure classification and investigation.
 
 ## How It Works
 
 ```text
-Playwright Test Execution
-          |
-          v
-Test Result Collection
-          |
-          v
-Failure Context Extraction
-          |
-          v
-Gemini AI Investigation
-          |
-          v
-Failure Classification
-          |
-          v
-Likely Cause + Confidence
-          |
-          v
-Recommended Next Action
-          |
-          v
-Historical Failure Intelligence
-          |
-          v
-Next.js Dashboard
+Playwright UI / API Test Execution
+                |
+                v
+       Test Result Collection
+                |
+                v
+      Failure Context Extraction
+                |
+                v
+         Gemini AI Analysis
+                |
+                v
+        Failure Classification
+                |
+                v
+     Likely Cause + Confidence
+                |
+                v
+       Supporting Evidence
+                |
+                v
+       Recommended Action
+                |
+                v
+    Historical Failure Analysis
+                |
+                v
+         Next.js Dashboard
 ```
 
 ## Key Features
 
 ### 1. Automated Regression Testing
+
 - Web UI automation using Playwright.
-- TypeScript-based test architecture.
+- API regression testing.
+- TypeScript-based automation architecture.
 - Page Object Model.
 - Reusable fixtures and test data.
 - Functional and regression scenarios.
 
 ### 2. Automated Failure Context Collection
+
 When a test fails, TestPilot AI collects relevant evidence, including:
 
 - Test name and failure message.
@@ -75,19 +81,19 @@ When a test fails, TestPilot AI collects relevant evidence, including:
 
 ### 3. AI-Powered Failure Investigation
 
-Gemini AI analyzes the collected evidence and generates a structured investigation containing:
+Google Gemini analyzes the collected failure context and generates a structured investigation containing:
 
 - Failure category.
 - Likely cause.
 - Confidence level.
-- Supporting evidence.
+- Supporting evidence summary.
 - Recommended next action.
 
-The AI is instructed to distinguish evidence from hypotheses and avoid inventing information.
+The investigation prompt instructs the AI to use supplied evidence, distinguish hypotheses from confirmed facts, and avoid inventing information.
 
 ### 4. Historical Failure Intelligence
 
-TestPilot AI maintains regression history to identify repeated failures across different test runs.
+TestPilot AI analyzes regression history to identify recurring failure patterns across test runs.
 
 It provides:
 
@@ -95,7 +101,7 @@ It provides:
 - Failure occurrence counts.
 - First and last observed timestamps.
 - Affected regression run IDs.
-- Historical AI investigations.
+- Historical AI investigation results.
 
 ### 5. Regression Dashboard
 
@@ -109,79 +115,105 @@ The Next.js dashboard presents:
 - Recurring failure patterns.
 - Historical AI failure investigations.
 
-## Dashboard Preview
+### 6. AI Investigation Evaluation
 
-The dashboard demonstrates both healthy regression runs and historical failure investigations.
+A dedicated evaluation module measures how well the AI investigator handles predefined failure scenarios.
 
-It helps QA engineers understand the current execution status while retaining insights from previous failures.
+It currently includes two controlled benchmark cases:
+
+- Incorrect product expectation.
+- Invalid search data with a contradictory assertion.
+
+Evaluation checks include:
+
+- Failure classification accuracy.
+- Evidence keyword coverage.
+- Recommended action relevance.
+- Detection of selected unsupported claims.
+
+Each evaluation run generates a timestamped JSON report in the `reports/` directory.
+
+**Current benchmark result:** Both cases passed, with 100% classification accuracy, 100% evidence coverage, 100% action relevance, and zero unsupported claims detected.
+
+_These results apply only to the two included benchmark cases. The evaluation uses keyword-based checks and a limited set of predefined unsupported-claim patterns; they do not establish general semantic accuracy or comprehensive hallucination detection._
+
+---
 
 ## Example AI Investigation
 
 **Scenario:** A product search test searches for `apple` but expects `TestPilot Fake Product` to appear.
 
-**AI diagnosis:**
-
-| Field | Result |
-|---|---|
-| Category | Test |
-| Confidence | High |
-| Likely cause | Search input and expected product assertion do not match |
+| Field              | Result                                                           |
+| ------------------ | ---------------------------------------------------------------- |
+| Category           | Test                                                             |
+| Confidence         | High                                                             |
+| Likely cause       | Search input and expected product assertion do not match         |
 | Recommended action | Verify the expected product against the intended search behavior |
 
-**Why this matters:** Instead of simply reporting a failed assertion, TestPilot AI explains the likely reason using the actual test context and failure evidence.
+Instead of simply reporting a failed assertion, TestPilot AI provides a structured explanation based on the available test context and failure evidence.
+
+---
 
 ## Technology Stack
 
-| Area | Technology |
-|---|---|
-| Language | TypeScript |
-| Runtime | Node.js |
-| UI Automation | Playwright |
-| Test Architecture | Page Object Model |
-| AI Provider | Google Gemini API |
-| AI Integration | Custom TypeScript provider |
-| Dashboard | Next.js |
-| Styling | Tailwind CSS |
-| Test Application | OWASP Juice Shop |
-| Containers | Docker |
-| Code Quality | ESLint |
-| Type Checking | TypeScript |
+| Area              | Technology                 |
+| ----------------- | -------------------------- |
+| Language          | TypeScript                 |
+| Runtime           | Node.js                    |
+| UI Automation     | Playwright                 |
+| API Testing       | Playwright API             |
+| Test Architecture | Page Object Model          |
+| AI Provider       | Google Gemini API          |
+| AI Integration    | Custom TypeScript provider |
+| Validation        | Zod                        |
+| Dashboard         | Next.js                    |
+| Styling           | Tailwind CSS               |
+| Test Application  | OWASP Juice Shop           |
+| Containers        | Docker                     |
+| Code Quality      | ESLint, Prettier           |
+| Type Checking     | TypeScript                 |
 
 ## Project Architecture
 
 ```text
-TestPilot AI/
+testpilot-ai/
 |
-├── ai-engine/
-|   ├── agents/
-|   |   └── investigator/
-|   ├── prompts/
-|   └── providers/
+|-- ai-engine/
+|   |-- agents/
+|   |   |-- investigator/
+|   |
+|   |-- evaluation/
+|   |-- prompts/
+|   |-- providers/
 |
-├── automation/
-|   └── web/
-|       ├── components/
-|       ├── fixtures/
-|       ├── pages/
-|       ├── test-data/
-|       └── tests/
+|-- automation/
+|   |-- api/
+|   |   |-- tests/
+|   |
+|   |-- web/
+|       |-- components/
+|       |-- fixtures/
+|       |-- pages/
+|       |-- test-data/
+|       |-- tests/
 |
-├── dashboard/
-|   └── src/
-|       └── app/
+|-- dashboard/
+|   |-- src/
+|       |-- app/
 |
-├── quality-engine/
-|   ├── aggregation/
-|   └── failure-analysis/
+|-- quality-engine/
+|   |-- aggregation/
+|   |-- failure-analysis/
 |
-├── reports/
-├── scripts/
-├── shared/
+|-- scripts/
+|-- shared/
 |
-├── playwright.config.ts
-├── package.json
-└── README.md
+|-- playwright.config.ts
+|-- package.json
+|-- README.md
 ```
+
+---
 
 ## Running the Project
 
@@ -189,14 +221,14 @@ TestPilot AI/
 
 - Node.js 20+
 - npm
-- Docker
+- Docker Desktop
 - Google Gemini API key
 
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
-cd testpilot-ai
+git clone https://github.com/vaishnaviadhav2714/ai-quality-engineering-platform.git
+cd ai-quality-engineering-platform
 ```
 
 ### 2. Install dependencies
@@ -205,7 +237,13 @@ cd testpilot-ai
 npm install
 ```
 
-### 3. Configure environment variables
+### 3. Install Playwright Chromium
+
+```bash
+npx playwright install chromium
+```
+
+### 4. Configure environment variables
 
 Create a `.env` file in the project root:
 
@@ -215,25 +253,37 @@ GEMINI_API_KEY=your_gemini_api_key
 
 Keep your API key private. Never commit `.env` to GitHub.
 
-### 4. Start OWASP Juice Shop
+### 5. Start OWASP Juice Shop
 
 ```bash
 docker run -d --name juice-shop -p 3000:3000 bkimminich/juice-shop:latest
 ```
 
-### 5. Run regression tests
+The application should be accessible at:
+
+`http://localhost:3000`
+
+### 6. Run UI regression tests
 
 ```bash
-npm exec -- playwright test automation/web/tests --project=chromium
+npm exec -- playwright test automation/web/tests --project=chromium --grep-invert "Controlled failure"
 ```
 
-### 6. Run AI failure investigation
+### 7. Run API regression tests
 
 ```bash
-npm exec -- tsx validate-failure-investigation.ts
+npm exec -- playwright test automation/api/tests --project=chromium
 ```
 
-### 7. Start the dashboard
+### 8. Run the AI investigation evaluation
+
+```bash
+npm run evaluate:ai
+```
+
+This executes the predefined benchmark scenarios and generates a timestamped JSON evaluation report under `reports/`.
+
+### 9. Start the dashboard
 
 ```bash
 npm run dev --prefix ./dashboard -- --port 3001
@@ -243,17 +293,26 @@ Open:
 
 `http://localhost:3001`
 
+---
+
 ## Validation
 
 The project has been validated with:
 
-- Playwright regression execution.
+- Playwright UI regression tests.
+- Playwright API regression tests.
 - Controlled failure scenarios.
 - AI-generated failure investigations.
 - Historical recurring failure analysis.
+- AI investigation benchmark evaluation.
 - TypeScript type checking.
 - ESLint.
-- Production dashboard build.
+- Prettier formatting checks.
+- Next.js production build.
+
+Controlled failure tests are intentional demonstration scenarios. They are excluded from the normal passing regression run so that they can be used to demonstrate failure investigation separately.
+
+---
 
 ## AI Guardrails
 
@@ -269,8 +328,8 @@ TestPilot AI follows evidence-based investigation principles:
 
 ## What This Project Demonstrates
 
-TestPilot AI demonstrates how AI can support modern QA engineering beyond test script generation.
+TestPilot AI demonstrates how AI can support quality engineering beyond test script generation.
 
-It combines automation engineering, failure analysis, AI integration, and regression intelligence into a practical workflow designed to reduce repetitive investigation effort.
+It combines automation engineering, failure context collection, AI integration, evaluation, and historical regression intelligence into a practical workflow designed to help QA engineers investigate failures more efficiently.
 
 **Test smarter. Automate faster. Ship better.**
