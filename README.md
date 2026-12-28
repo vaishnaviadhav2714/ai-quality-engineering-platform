@@ -1,3 +1,4 @@
+
 # TestPilot AI
 
 ### AI-Powered Regression Test Failure Investigation
@@ -7,6 +8,24 @@
 It combines Playwright automation, TypeScript, Google Gemini, and a Next.js dashboard to turn raw test failures into structured investigations with likely causes, confidence levels, supporting evidence, and recommended next actions.
 
 **Built with:** Playwright · TypeScript · Google Gemini · Next.js
+
+---
+
+## Screenshots
+
+### TestPilot AI Dashboard
+
+![TestPilot AI Dashboard](docs/screenshots/01-testpilot-ai-dashboard.png)
+
+### AI-Powered Failure Investigation
+
+**Incorrect Product Expectation**
+
+![AI Investigation - Incorrect Product Expectation](docs/screenshots/02-ai-investigation-product-expectation.webp)
+
+**Invalid Search Data**
+
+![AI Investigation - Invalid Search Data](docs/screenshots/03-ai-investigation-invalid-search.webp)
 
 ---
 
@@ -143,11 +162,11 @@ _These results apply only to the two included benchmark cases. The evaluation us
 
 **Scenario:** A product search test searches for `apple` but expects `TestPilot Fake Product` to appear.
 
-| Field              | Result                                                           |
-| ------------------ | ---------------------------------------------------------------- |
-| Category           | Test                                                             |
-| Confidence         | High                                                             |
-| Likely cause       | Search input and expected product assertion do not match         |
+| Field | Result |
+|---|---|
+| Category | Test |
+| Confidence | High |
+| Likely cause | Search input and expected product assertion do not match |
 | Recommended action | Verify the expected product against the intended search behavior |
 
 Instead of simply reporting a failed assertion, TestPilot AI provides a structured explanation based on the available test context and failure evidence.
@@ -156,22 +175,22 @@ Instead of simply reporting a failed assertion, TestPilot AI provides a structur
 
 ## Technology Stack
 
-| Area              | Technology                 |
-| ----------------- | -------------------------- |
-| Language          | TypeScript                 |
-| Runtime           | Node.js                    |
-| UI Automation     | Playwright                 |
-| API Testing       | Playwright API             |
-| Test Architecture | Page Object Model          |
-| AI Provider       | Google Gemini API          |
-| AI Integration    | Custom TypeScript provider |
-| Validation        | Zod                        |
-| Dashboard         | Next.js                    |
-| Styling           | Tailwind CSS               |
-| Test Application  | OWASP Juice Shop           |
-| Containers        | Docker                     |
-| Code Quality      | ESLint, Prettier           |
-| Type Checking     | TypeScript                 |
+| Area | Technology |
+|---|---|
+| Language | TypeScript |
+| Runtime | Node.js |
+| UI Automation | Playwright |
+| API Testing | Playwright API |
+| Test Architecture | Page Object Model |
+| AI Provider | Google Gemini API |
+| AI Integration | Custom TypeScript provider |
+| Validation | Zod |
+| Dashboard | Next.js |
+| Styling | Tailwind CSS |
+| Test Application | OWASP Juice Shop |
+| Containers | Docker |
+| Code Quality | ESLint, Prettier |
+| Type Checking | TypeScript |
 
 ## Project Architecture
 
@@ -207,6 +226,8 @@ testpilot-ai/
 |
 |-- scripts/
 |-- shared/
+|-- docs/
+|   |-- screenshots/
 |
 |-- playwright.config.ts
 |-- package.json
@@ -283,7 +304,17 @@ npm run evaluate:ai
 
 This executes the predefined benchmark scenarios and generates a timestamped JSON evaluation report under `reports/`.
 
-### 9. Start the dashboard
+### 9. Run regression analysis
+
+First, execute the Playwright regression tests to generate the JSON report. Then run:
+
+```bash
+npm run analyze:regression
+```
+
+This summarizes the regression results, investigates detected failures using Gemini AI, and updates the latest investigation report and regression history.
+
+### 10. Start the dashboard
 
 ```bash
 npm run dev --prefix ./dashboard -- --port 3001
@@ -311,8 +342,6 @@ The project has been validated with:
 - Next.js production build.
 
 Controlled failure tests are intentional demonstration scenarios. They are excluded from the normal passing regression run so that they can be used to demonstrate failure investigation separately.
-
----
 
 ## AI Guardrails
 
